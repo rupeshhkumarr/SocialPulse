@@ -76,11 +76,11 @@ def main():
                 st.header("📈 Trends")
                 col_c1, col_c2 = st.columns(2)
                 with col_c1:
-                    st.image(chart_paths["reach_trend"], use_column_width=True)
+                    st.image(chart_paths["reach_trend"], width='stretch')
                 with col_c2:
-                    st.image(chart_paths["engagement_trend"], use_column_width=True)
+                    st.image(chart_paths["engagement_trend"], width='stretch')
                     
-                st.image(chart_paths["platform_comparison"], use_column_width=True)
+                st.image(chart_paths["platform_comparison"], width='stretch')
                 
                 st.markdown("---")
                 

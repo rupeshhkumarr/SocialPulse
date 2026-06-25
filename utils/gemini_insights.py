@@ -1,5 +1,5 @@
 import os
-import google.generativeai as genai
+from google import genai
 
 def generate_insights(metrics: dict) -> dict:
     """
@@ -14,10 +14,7 @@ def generate_insights(metrics: dict) -> dict:
             "Recommendations": "Set up your API Key to get AI-powered recommendations."
         }
 
-    genai.configure(api_key=api_key)
-    
-    # We will use gemini-2.5-flash as it's fast and suitable for this task
-    model = genai.GenerativeModel('gemini-2.5-flash')
+    client = genai.Client(api_key=api_key)
     
     prompt = f"""
 You are a social media analytics expert.
@@ -43,7 +40,10 @@ Provide exactly three sections in your response, labeled exactly as follows, wit
 """
 
     try:
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model='gemini-2.5-flash',
+            contents=prompt,
+        )
         text = response.text
         
         # Parse the response text
